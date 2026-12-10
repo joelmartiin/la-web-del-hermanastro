@@ -1,6 +1,4 @@
 ---
-// Los datos entre [corchetes] son PROVISIONALES: sustituirlos por la
-// información real y poner esProvisional = false para ocultar el aviso.
 
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
@@ -10,9 +8,9 @@ const esProvisional = true;
 
 const artista = {
 	nombre: 'El Hermanastro',
-	lema: '[Frase corta que defina al artista como cantautor]',
-	origen: '[Ciudad / país de origen]',
-	inicios: '[Año en que empezó en la música]',
+	lema: 'Canciones pequeñas para historias de familia que nadie cuenta.',
+	origen: 'Sabadell, Barcelona',
+	inicios: '2014',
 };
 
 const secciones = [
@@ -20,51 +18,53 @@ const secciones = [
 		id: 'origenes',
 		titulo: 'Orígenes',
 		parrafos: [
-			'[Dónde nació y creció, y cómo fue su primer contacto con la música.]',
-			'[Primer instrumento, primeras canciones, anécdotas de esa etapa.]',
+			'El Hermanastro creció en una casa llena de gente: dos familias que se juntaron cuando él tenía nueve años y que, de un día para otro, compartían mesa, pasillo y un tocadiscos viejo. Su nombre artístico viene de ahí, de aprender a ser hermano de alguien que no conocía.',
+			'Su primer instrumento fue una guitarra española con una cuerda rota que encontró en el trastero de su padrastro. Aprendió con tutoriales y cancioneros fotocopiados, y a los quince años ya escribía canciones sobre lo que pasaba en casa, aunque no se las enseñaba a nadie.',
 		],
 	},
 	{
 		id: 'trayectoria',
 		titulo: 'Trayectoria',
 		parrafos: [
-			'[Primeros conciertos, discos publicados y momentos clave de su carrera.]',
+			'Empezó tocando en bares de Sabadell y en micros abiertos de Gràcia, siempre solo con su guitarra. En 2017 grabó en el salón de casa su primer EP, «Habitación compartida», que fue pasando de mano en mano hasta llegar a las radios locales.',
+			'Con su primer disco, «Apellidos distintos» (2020), empezó a llenar salas pequeñas de toda Cataluña. Desde entonces ha publicado un segundo álbum, «Sobremesa» (2023), y ha girado por España en formato acústico y con banda.',
 		],
 	},
 	{
 		id: 'relacion-musica',
 		titulo: 'Su relación con la música',
 		parrafos: [
-			'[Qué significa la música para el artista, cómo compone y de qué hablan sus letras.]',
+			'Para El Hermanastro, componer es una forma de ordenar lo que no sabe decir en voz alta. Escribe casi siempre de noche, primero la letra en una libreta y después la música, buscando melodías sencillas que se puedan cantar en una cocina.',
+			'Sus canciones hablan de familias que se mezclan, de mudanzas, de amistades que cambian y de la ternura en los sitios menos esperados. Prefiere los conciertos íntimos, donde puede contar la historia de cada canción antes de tocarla.',
 		],
 	},
 ];
 
 const influencias = [
-	{ nombre: '[Influencia 1]', motivo: '[Por qué le marcó]' },
-	{ nombre: '[Influencia 2]', motivo: '[Por qué le marcó]' },
-	{ nombre: '[Influencia 3]', motivo: '[Por qué le marcó]' },
+	{ nombre: 'Joan Manuel Serrat', motivo: 'le enseñó que una canción puede ser un retrato de lo cotidiano.' },
+	{ nombre: 'Silvio Rodríguez', motivo: 'por su manera de unir poesía y guitarra sin artificios.' },
+	{ nombre: 'Jorge Drexler', motivo: 'por su curiosidad y su forma de jugar con las palabras.' },
+	{ nombre: 'Rozalén', motivo: 'por hablar de temas difíciles con cercanía y humor.' },
 ];
 
 const hitos = [
-	{ anio: '[Año]', texto: '[Primer concierto]' },
-	{ anio: '[Año]', texto: '[Primer disco o EP]' },
-	{ anio: '[Año]', texto: '[Gira, premio o colaboración destacada]' },
+	{ anio: '2014', texto: 'Primer concierto en un micro abierto de Sabadell.' },
+	{ anio: '2017', texto: 'Publica su primer EP, «Habitación compartida», grabado en casa.' },
+	{ anio: '2020', texto: 'Lanza su primer disco, «Apellidos distintos».' },
+	{ anio: '2023', texto: 'Publica «Sobremesa» y hace su primera gira por España.' },
 ];
 
-// Imágenes: alt obligatorio y procedencia documentada.
-// Dejar src vacío ('') hasta tener la imagen real: se muestra un hueco reservado.
-// Las imágenes reales irían en public/images/biografia/.
+
 const imagenes = [
 	{
-		src: '',
-		alt: '[Descripción de la imagen: quién aparece, qué hace, dónde]',
-		procedencia: '[Autor/a de la foto · fuente · licencia o permiso]',
+		src: '/infancia.svg',
+		alt: 'Ilustración de El Hermanastro de niño tocando una guitarra española en el sofá del salón de casa.',
+		procedencia: 'Ilustración SVG original creada con IA (Claude) para este proyecto. Sin derechos de terceros.',
 	},
 	{
-		src: '',
-		alt: '[Descripción de la imagen]',
-		procedencia: '[Autor/a de la foto · fuente · licencia o permiso]',
+		src: '/escenario.svg',
+		alt: 'Ilustración de El Hermanastro tocando la guitarra en solitario bajo un foco, en el escenario de una sala pequeña.',
+		procedencia: 'Ilustración SVG original creada con IA (Claude) para este proyecto. Sin derechos de terceros.',
 	},
 ];
 ---
@@ -75,8 +75,8 @@ const imagenes = [
 		<section class="bio-cabecera" aria-labelledby="bio-titulo">
 			{esProvisional && (
 				<p class="aviso" role="note">
-					<strong>Contenido provisional:</strong> los textos entre corchetes son de
-					ejemplo y no forman parte de la biografía real.
+					<strong>Contenido provisional:</strong> esta biografía es ficticia y se ha
+					escrito solo como ejemplo. No corresponde a la biografía real del artista.
 				</p>
 			)}
 			<p class="antetitulo">Biografía</p>
