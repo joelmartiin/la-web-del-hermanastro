@@ -1,23 +1,53 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>El Hermanastro</title>
 	</head>
 	<body>
 		<slot />
 	</body>
 </html>
 
-<style>
-	html,
+<style is:global>
+	* {
+		box-sizing: border-box;
+	}
+
+	html {
+		font-family: Arial, sans-serif;
+		background: #171717;
+		color: #f7f4ed;
+	}
+
 	body {
 		margin: 0;
-		width: 100%;
-		height: 100%;
+	}
+
+	a {
+		color: inherit;
+	}
+
+	a:focus-visible {
+		outline: 3px solid #ffc66d;
+		outline-offset: 4px;
+	}
+
+	main > section {
+		max-width: 70rem;
+		margin: 0 auto;
+		padding: 3rem 1.5rem;
+	}
+
+	h1, h2, h3 {
+		line-height: 1.15;
+	}
+
+	p {
+		line-height: 1.6;
 	}
 </style>

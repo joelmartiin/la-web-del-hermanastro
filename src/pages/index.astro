@@ -1,11 +1,31 @@
 ---
-import Welcome from '../components/Welcome.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Discography from '../components/Discography.astro';
+import Singles from '../components/Singles.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Footer from '../components/Footer.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
 <Layout>
-	<Welcome />
+	<Header />
+	<main id="contenido">
+		<Hero />
+		<section id="musica" aria-labelledby="musica-titulo">
+			<h2 id="musica-titulo">Música</h2>
+			<Discography />
+			<Singles />
+		</section>
+		<section id="conciertos" aria-labelledby="conciertos-titulo">
+			<h2 id="conciertos-titulo">Conciertos</h2>
+			<p>La información sobre conciertos estará disponible próximamente.</p>
+		</section>
+		<section id="biografia" aria-labelledby="biografia-titulo">
+			<h2 id="biografia-titulo">Biografía</h2>
+			<p>La biografía de El Hermanastro estará disponible próximamente.</p>
+		</section>
+		<Testimonials />
+	</main>
+	<Footer />
 </Layout>
