@@ -1,0 +1,248 @@
+---
+
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const esProvisional = true;
+
+const artista = {
+	nombre: 'El Hermanastro',
+	lema: 'Canciones pequeñas para historias de familia que nadie cuenta.',
+	origen: 'Sabadell, Barcelona',
+	inicios: '2014',
+};
+
+const secciones = [
+	{
+		id: 'origenes',
+		titulo: 'Orígenes',
+		parrafos: [
+			'El Hermanastro creció en una casa llena de gente: dos familias que se juntaron cuando él tenía nueve años y que, de un día para otro, compartían mesa, pasillo y un tocadiscos viejo. Su nombre artístico viene de ahí, de aprender a ser hermano de alguien que no conocía.',
+			'Su primer instrumento fue una guitarra española con una cuerda rota que encontró en el trastero de su padrastro. Aprendió con tutoriales y cancioneros fotocopiados, y a los quince años ya escribía canciones sobre lo que pasaba en casa, aunque no se las enseñaba a nadie.',
+		],
+	},
+	{
+		id: 'trayectoria',
+		titulo: 'Trayectoria',
+		parrafos: [
+			'Empezó tocando en bares de Sabadell y en micros abiertos de Gràcia, siempre solo con su guitarra. En 2017 grabó en el salón de casa su primer EP, «Habitación compartida», que fue pasando de mano en mano hasta llegar a las radios locales.',
+			'Con su primer disco, «Apellidos distintos» (2020), empezó a llenar salas pequeñas de toda Cataluña. Desde entonces ha publicado un segundo álbum, «Sobremesa» (2023), y ha girado por España en formato acústico y con banda.',
+		],
+	},
+	{
+		id: 'relacion-musica',
+		titulo: 'Su relación con la música',
+		parrafos: [
+			'Para El Hermanastro, componer es una forma de ordenar lo que no sabe decir en voz alta. Escribe casi siempre de noche, primero la letra en una libreta y después la música, buscando melodías sencillas que se puedan cantar en una cocina.',
+			'Sus canciones hablan de familias que se mezclan, de mudanzas, de amistades que cambian y de la ternura en los sitios menos esperados. Prefiere los conciertos íntimos, donde puede contar la historia de cada canción antes de tocarla.',
+		],
+	},
+];
+
+const influencias = [
+	{ nombre: 'Joan Manuel Serrat', motivo: 'le enseñó que una canción puede ser un retrato de lo cotidiano.' },
+	{ nombre: 'Silvio Rodríguez', motivo: 'por su manera de unir poesía y guitarra sin artificios.' },
+	{ nombre: 'Jorge Drexler', motivo: 'por su curiosidad y su forma de jugar con las palabras.' },
+	{ nombre: 'Rozalén', motivo: 'por hablar de temas difíciles con cercanía y humor.' },
+];
+
+const hitos = [
+	{ anio: '2014', texto: 'Primer concierto en un micro abierto de Sabadell.' },
+	{ anio: '2017', texto: 'Publica su primer EP, «Habitación compartida», grabado en casa.' },
+	{ anio: '2020', texto: 'Lanza su primer disco, «Apellidos distintos».' },
+	{ anio: '2023', texto: 'Publica «Sobremesa» y hace su primera gira por España.' },
+];
+
+
+const imagenes = [
+	{
+		src: '/infancia.svg',
+		alt: 'Ilustración de El Hermanastro de niño tocando una guitarra española en el sofá del salón de casa.',
+		procedencia: 'Ilustración SVG original creada con IA (Claude) para este proyecto. Sin derechos de terceros.',
+	},
+	{
+		src: '/escenario.svg',
+		alt: 'Ilustración de El Hermanastro tocando la guitarra en solitario bajo un foco, en el escenario de una sala pequeña.',
+		procedencia: 'Ilustración SVG original creada con IA (Claude) para este proyecto. Sin derechos de terceros.',
+	},
+];
+---
+
+<Layout>
+	<Header />
+	<main id="contenido">
+		<section class="bio-cabecera" aria-labelledby="bio-titulo">
+			{esProvisional && (
+				<p class="aviso" role="note">
+					<strong>Contenido provisional:</strong> esta biografía es ficticia y se ha
+					escrito solo como ejemplo. No corresponde a la biografía real del artista.
+				</p>
+			)}
+			<p class="antetitulo">Biografía</p>
+			<h1 id="bio-titulo">{artista.nombre}</h1>
+			<p class="lema">{artista.lema}</p>
+			<dl class="datos">
+				<div><dt>Origen</dt><dd>{artista.origen}</dd></div>
+				<div><dt>En la música desde</dt><dd>{artista.inicios}</dd></div>
+			</dl>
+			<nav class="indice" aria-label="Secciones de la biografía">
+				<ul>
+					{secciones.map((s) => <li><a href={`#${s.id}`}>{s.titulo}</a></li>)}
+					<li><a href="#influencias">Influencias</a></li>
+					<li><a href="#hitos">Momentos clave</a></li>
+				</ul>
+			</nav>
+		</section>
+
+		{secciones.map((s, i) => (
+			<section id={s.id} aria-labelledby={`${s.id}-titulo`}>
+				<h2 id={`${s.id}-titulo`}>{s.titulo}</h2>
+				{s.parrafos.map((p) => <p>{p}</p>)}
+
+				{imagenes[i] && (
+					<figure>
+						{imagenes[i].src ? (
+							<img src={imagenes[i].src} alt={imagenes[i].alt} loading="lazy" />
+						) : (
+							<div class="hueco" role="img" aria-label={imagenes[i].alt}>
+								Imagen pendiente
+							</div>
+						)}
+						<figcaption>Procedencia: {imagenes[i].procedencia}</figcaption>
+					</figure>
+				)}
+			</section>
+		))}
+
+		<section id="influencias" aria-labelledby="influencias-titulo">
+			<h2 id="influencias-titulo">Influencias</h2>
+			<ul class="influencias">
+				{influencias.map((inf) => (
+					<li><strong>{inf.nombre}</strong>: {inf.motivo}</li>
+				))}
+			</ul>
+		</section>
+
+		<section id="hitos" aria-labelledby="hitos-titulo">
+			<h2 id="hitos-titulo">Momentos clave</h2>
+			<ol class="hitos">
+				{hitos.map((h) => (
+					<li><span class="anio">{h.anio}</span> {h.texto}</li>
+				))}
+			</ol>
+		</section>
+	</main>
+	<Footer />
+</Layout>
+
+<style>
+	/* Colores de la identidad visual del sitio (ver Layout.astro y Hero.astro) */
+	section {
+		scroll-margin-top: 1rem;
+	}
+
+	.aviso {
+		border-left: 4px solid #ffc66d;
+		background: rgba(255, 198, 109, 0.12);
+		padding: 0.75rem 1rem;
+		margin: 0 0 2rem;
+	}
+
+	.antetitulo {
+		margin: 0;
+		color: #ffc66d;
+		font-weight: bold;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+	}
+
+	h1 {
+		font-size: clamp(2.5rem, 8vw, 5rem);
+		margin: 0.2em 0;
+	}
+
+	.lema {
+		font-style: italic;
+	}
+
+	.datos {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem 2rem;
+		margin: 1.5rem 0 0;
+	}
+
+	.datos dt {
+		font-size: 0.85rem;
+		font-weight: bold;
+		text-transform: uppercase;
+	}
+
+	.datos dd {
+		margin: 0;
+	}
+
+	.indice ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 1.5rem;
+		list-style: none;
+		margin: 2rem 0 0;
+		padding: 1rem 0 0;
+		border-top: 1px solid #555;
+	}
+
+	.indice a {
+		text-underline-offset: 0.25em;
+	}
+
+	figure {
+		margin: 1.5rem 0 0;
+	}
+
+	figure img,
+	.hueco {
+		width: 100%;
+		max-height: 28rem;
+		object-fit: cover;
+	}
+
+	.hueco {
+		display: grid;
+		place-items: center;
+		aspect-ratio: 16 / 9;
+		border: 2px dashed #555;
+		color: #aaa;
+	}
+
+	figcaption {
+		margin-top: 0.5rem;
+		font-size: 0.85rem;
+		color: #ccc;
+	}
+
+	.influencias {
+		padding-left: 1.25rem;
+	}
+
+	.influencias li {
+		margin-bottom: 0.5rem;
+	}
+
+	.hitos {
+		list-style: none;
+		padding: 0;
+		border-left: 2px solid #ffc66d;
+	}
+
+	.hitos li {
+		padding: 0.5rem 0 0.5rem 1rem;
+	}
+
+	.anio {
+		font-weight: bold;
+		margin-right: 0.5rem;
+		color: #ffc66d;
+	}
+</style>
