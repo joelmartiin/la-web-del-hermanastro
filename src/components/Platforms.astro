@@ -1,0 +1,186 @@
+<div class="plataformas">
+  <div class="plataformas-header">
+    <span class="subtitulo">SÍGUEME</span>
+    <h2>Encuéntrame en</h2>
+    <p>
+      Escucha mi música y descubre todas las novedades
+      a través de mis plataformas oficiales.
+    </p>
+  </div>
+
+  <div class="plataformas-grid">
+
+    <a class="plataforma pendiente" aria-disabled="true">
+      <div class="plataforma-icono">♫</div>
+      <div class="plataforma-info">
+        <h3>Spotify</h3>
+        <p>Escucha mis canciones y álbumes.</p>
+      </div>
+      <span class="estado">Próximamente</span>
+    </a>
+
+    <a class="plataforma pendiente" aria-disabled="true">
+      <div class="plataforma-icono">▶</div>
+      <div class="plataforma-info">
+        <h3>YouTube</h3>
+        <p>Videoclips, directos y contenido musical.</p>
+      </div>
+      <span class="estado">Próximamente</span>
+    </a>
+
+    <a class="plataforma pendiente" aria-disabled="true">
+      <div class="plataforma-icono">♪</div>
+      <div class="plataforma-info">
+        <h3>Apple Music</h3>
+        <p>Descubre mis últimos lanzamientos.</p>
+      </div>
+      <span class="estado">Próximamente</span>
+    </a>
+
+    <a class="plataforma pendiente" aria-disabled="true">
+      <div class="plataforma-icono">◎</div>
+      <div class="plataforma-info">
+        <h3>Instagram</h3>
+        <p>Fotografías, novedades y momentos del día a día.</p>
+      </div>
+      <span class="estado">Próximamente</span>
+    </a>
+
+  </div>
+
+  <p class="plataformas-nota">
+    Los enlaces oficiales estarán disponibles próximamente.
+  </p>
+</div>
+
+<style>
+  .plataformas {
+    width: 100%;
+    padding: 70px 8%;
+    box-sizing: border-box;
+    background: #101010;
+    color: #fff;
+  }
+
+  .plataformas-header {
+    max-width: 700px;
+    margin-bottom: 40px;
+  }
+
+  .subtitulo {
+    color: #a855f7;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+  }
+
+  .plataformas-header h2 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin: 15px 0;
+  }
+
+  .plataformas-header p {
+    color: #aaa;
+    line-height: 1.6;
+  }
+
+  .plataformas-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .plataforma {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px;
+    min-width: 0;
+    border: 1px solid #333;
+    border-radius: 12px;
+    background: #181818;
+    color: #fff;
+    text-decoration: none;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .plataforma-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 55px;
+    height: 55px;
+    border-radius: 10px;
+    background: #2b1740;
+    color: #c084fc;
+    font-size: 1.8rem;
+  }
+
+  .plataforma-info {
+    flex: 1;
+  }
+
+  .plataforma-info h3 {
+    margin: 0 0 7px;
+    font-size: 1.15rem;
+  }
+
+  .plataforma-info p {
+    margin: 0;
+    color: #aaa;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .estado {
+    flex-shrink: 0;
+    color: #c084fc;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .plataforma.pendiente {
+    opacity: 0.75;
+    cursor: default;
+  }
+
+  /* Navegación con teclado */
+  .plataforma:focus-visible {
+    outline: 3px solid #c084fc;
+    outline-offset: 4px;
+  }
+
+  @media (hover: hover) {
+    .plataforma:not(.pendiente):hover {
+      border-color: #a855f7;
+      transform: translateY(-4px);
+    }
+  }
+
+  .plataformas-nota {
+    margin-top: 30px;
+    color: #888;
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 650px) {
+    .plataformas {
+      padding: 45px 5%;
+    }
+
+    .plataformas-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .plataforma {
+      flex-wrap: wrap;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .plataforma {
+      transition: none;
+    }
+  }
+</style>
