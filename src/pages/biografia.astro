@@ -1,0 +1,248 @@
+---
+// Los datos entre [corchetes] son PROVISIONALES: sustituirlos por la
+// información real y poner esProvisional = false para ocultar el aviso.
+
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const esProvisional = true;
+
+const artista = {
+	nombre: 'El Hermanastro',
+	lema: '[Frase corta que defina al artista como cantautor]',
+	origen: '[Ciudad / país de origen]',
+	inicios: '[Año en que empezó en la música]',
+};
+
+const secciones = [
+	{
+		id: 'origenes',
+		titulo: 'Orígenes',
+		parrafos: [
+			'[Dónde nació y creció, y cómo fue su primer contacto con la música.]',
+			'[Primer instrumento, primeras canciones, anécdotas de esa etapa.]',
+		],
+	},
+	{
+		id: 'trayectoria',
+		titulo: 'Trayectoria',
+		parrafos: [
+			'[Primeros conciertos, discos publicados y momentos clave de su carrera.]',
+		],
+	},
+	{
+		id: 'relacion-musica',
+		titulo: 'Su relación con la música',
+		parrafos: [
+			'[Qué significa la música para el artista, cómo compone y de qué hablan sus letras.]',
+		],
+	},
+];
+
+const influencias = [
+	{ nombre: '[Influencia 1]', motivo: '[Por qué le marcó]' },
+	{ nombre: '[Influencia 2]', motivo: '[Por qué le marcó]' },
+	{ nombre: '[Influencia 3]', motivo: '[Por qué le marcó]' },
+];
+
+const hitos = [
+	{ anio: '[Año]', texto: '[Primer concierto]' },
+	{ anio: '[Año]', texto: '[Primer disco o EP]' },
+	{ anio: '[Año]', texto: '[Gira, premio o colaboración destacada]' },
+];
+
+// Imágenes: alt obligatorio y procedencia documentada.
+// Dejar src vacío ('') hasta tener la imagen real: se muestra un hueco reservado.
+// Las imágenes reales irían en public/images/biografia/.
+const imagenes = [
+	{
+		src: '',
+		alt: '[Descripción de la imagen: quién aparece, qué hace, dónde]',
+		procedencia: '[Autor/a de la foto · fuente · licencia o permiso]',
+	},
+	{
+		src: '',
+		alt: '[Descripción de la imagen]',
+		procedencia: '[Autor/a de la foto · fuente · licencia o permiso]',
+	},
+];
+---
+
+<Layout>
+	<Header />
+	<main id="contenido">
+		<section class="bio-cabecera" aria-labelledby="bio-titulo">
+			{esProvisional && (
+				<p class="aviso" role="note">
+					<strong>Contenido provisional:</strong> los textos entre corchetes son de
+					ejemplo y no forman parte de la biografía real.
+				</p>
+			)}
+			<p class="antetitulo">Biografía</p>
+			<h1 id="bio-titulo">{artista.nombre}</h1>
+			<p class="lema">{artista.lema}</p>
+			<dl class="datos">
+				<div><dt>Origen</dt><dd>{artista.origen}</dd></div>
+				<div><dt>En la música desde</dt><dd>{artista.inicios}</dd></div>
+			</dl>
+			<nav class="indice" aria-label="Secciones de la biografía">
+				<ul>
+					{secciones.map((s) => <li><a href={`#${s.id}`}>{s.titulo}</a></li>)}
+					<li><a href="#influencias">Influencias</a></li>
+					<li><a href="#hitos">Momentos clave</a></li>
+				</ul>
+			</nav>
+		</section>
+
+		{secciones.map((s, i) => (
+			<section id={s.id} aria-labelledby={`${s.id}-titulo`}>
+				<h2 id={`${s.id}-titulo`}>{s.titulo}</h2>
+				{s.parrafos.map((p) => <p>{p}</p>)}
+
+				{imagenes[i] && (
+					<figure>
+						{imagenes[i].src ? (
+							<img src={imagenes[i].src} alt={imagenes[i].alt} loading="lazy" />
+						) : (
+							<div class="hueco" role="img" aria-label={imagenes[i].alt}>
+								Imagen pendiente
+							</div>
+						)}
+						<figcaption>Procedencia: {imagenes[i].procedencia}</figcaption>
+					</figure>
+				)}
+			</section>
+		))}
+
+		<section id="influencias" aria-labelledby="influencias-titulo">
+			<h2 id="influencias-titulo">Influencias</h2>
+			<ul class="influencias">
+				{influencias.map((inf) => (
+					<li><strong>{inf.nombre}</strong>: {inf.motivo}</li>
+				))}
+			</ul>
+		</section>
+
+		<section id="hitos" aria-labelledby="hitos-titulo">
+			<h2 id="hitos-titulo">Momentos clave</h2>
+			<ol class="hitos">
+				{hitos.map((h) => (
+					<li><span class="anio">{h.anio}</span> {h.texto}</li>
+				))}
+			</ol>
+		</section>
+	</main>
+	<Footer />
+</Layout>
+
+<style>
+	/* Colores de la identidad visual del sitio (ver Layout.astro y Hero.astro) */
+	section {
+		scroll-margin-top: 1rem;
+	}
+
+	.aviso {
+		border-left: 4px solid #ffc66d;
+		background: rgba(255, 198, 109, 0.12);
+		padding: 0.75rem 1rem;
+		margin: 0 0 2rem;
+	}
+
+	.antetitulo {
+		margin: 0;
+		color: #ffc66d;
+		font-weight: bold;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+	}
+
+	h1 {
+		font-size: clamp(2.5rem, 8vw, 5rem);
+		margin: 0.2em 0;
+	}
+
+	.lema {
+		font-style: italic;
+	}
+
+	.datos {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem 2rem;
+		margin: 1.5rem 0 0;
+	}
+
+	.datos dt {
+		font-size: 0.85rem;
+		font-weight: bold;
+		text-transform: uppercase;
+	}
+
+	.datos dd {
+		margin: 0;
+	}
+
+	.indice ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 1.5rem;
+		list-style: none;
+		margin: 2rem 0 0;
+		padding: 1rem 0 0;
+		border-top: 1px solid #555;
+	}
+
+	.indice a {
+		text-underline-offset: 0.25em;
+	}
+
+	figure {
+		margin: 1.5rem 0 0;
+	}
+
+	figure img,
+	.hueco {
+		width: 100%;
+		max-height: 28rem;
+		object-fit: cover;
+	}
+
+	.hueco {
+		display: grid;
+		place-items: center;
+		aspect-ratio: 16 / 9;
+		border: 2px dashed #555;
+		color: #aaa;
+	}
+
+	figcaption {
+		margin-top: 0.5rem;
+		font-size: 0.85rem;
+		color: #ccc;
+	}
+
+	.influencias {
+		padding-left: 1.25rem;
+	}
+
+	.influencias li {
+		margin-bottom: 0.5rem;
+	}
+
+	.hitos {
+		list-style: none;
+		padding: 0;
+		border-left: 2px solid #ffc66d;
+	}
+
+	.hitos li {
+		padding: 0.5rem 0 0.5rem 1rem;
+	}
+
+	.anio {
+		font-weight: bold;
+		margin-right: 0.5rem;
+		color: #ffc66d;
+	}
+</style>
