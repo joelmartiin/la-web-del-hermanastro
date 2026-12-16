@@ -27,3 +27,25 @@ const { lanzamiento } = Astro.props;
         src={lanzamiento.portada}
         alt={`Portada de ${lanzamiento.titulo}`}
       />
+
+      <div>
+        <p class="release-type">{lanzamiento.tipo}</p>
+        <h1>{lanzamiento.titulo}</h1>
+        <p class="meta">
+          {lanzamiento.fecha} · {lanzamiento.duracion}
+        </p>
+
+        <p>{lanzamiento.descripcion}</p>
+
+        <h2>Temas</h2>
+
+        <ol>
+          {lanzamiento.temas.map((tema) => <li>{tema}</li>)}
+        </ol>
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</Layout>
+
