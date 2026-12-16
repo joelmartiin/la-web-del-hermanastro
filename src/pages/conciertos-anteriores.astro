@@ -1,0 +1,168 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { conciertos } from '../data/conciertos';
+import { agruparPorAnio, conciertosAnteriores, formatearFecha } from '../lib/conciertos';
+
+const anteriores = conciertosAnteriores(conciertos);
+const porAnio = agruparPorAnio(anteriores);
+const hayFicticios = anteriores.some((concierto) => concierto.ficticio);
+
+const nombreMaterial = {
+	foto: 'Fotografías',
+	video: 'Vídeo',
+	audio: 'Audio',
+	cronica: 'Crónica',
+};
+---
+
+<Layout>
+	<Header />
+	<main id="contenido">
+		<section aria-labelledby="archivo-titulo">
+			<p class="antetitulo">Archivo</p>
+			<h1 id="archivo-titulo">Conciertos anteriores</h1>
+			<p>
+				Actuaciones que ya se han celebrado. Si buscas las próximas fechas, consulta la{' '}
+				<a href="/#conciertos">agenda de conciertos</a>.
+			</p>
+
+			{
+				anteriores.length === 0 ? (
+					<p class="vacio">
+						Todavía no hay actuaciones registradas en el archivo. Mientras tanto, puedes ver las{' '}
+						<a href="/#conciertos">próximas fechas</a> o <a href="/#contacto">contactar</a>{' '}
+						para contratar un concierto.
+					</p>
+				) : (
+					<>
+						{hayFicticios && (
+							<p class="aviso" role="note">
+								Los conciertos marcados como «Fecha ficticia» son ejemplos y no se celebraron.
+							</p>
+						)}
+
+						{porAnio.map(([anio, lista]) => (
+							<section class="anio" aria-labelledby={`anio-${anio}`}>
+								<h2 id={`anio-${anio}`}>{anio}</h2>
+								<ul>
+									{lista.map((concierto) => (
+										<li>
+											<time datetime={concierto.fecha}>{formatearFecha(concierto.fecha)}</time>
+											<div>
+												<strong>{concierto.lugar}</strong>
+												<span>{concierto.localidad}</span>
+												{concierto.material && concierto.material.length > 0 && (
+													<ul class="material" aria-label={`Material de ${concierto.lugar}`}>
+														{concierto.material.map((m) => (
+															<li>
+																<a href={m.url}>
+																	{nombreMaterial[m.tipo]}: {m.titulo}
+																</a>
+																<small>{m.credito}</small>
+															</li>
+														))}
+													</ul>
+												)}
+											</div>
+											{concierto.ficticio && <span class="etiqueta">Fecha ficticia</span>}
+										</li>
+									))}
+								</ul>
+							</section>
+						))}
+					</>
+				)
+			}
+		</section>
+	</main>
+	<Footer />
+</Layout>
+
+<style>
+	.antetitulo {
+		margin: 0;
+		color: #ffc66d;
+		font-weight: bold;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+	}
+
+	h1 {
+		font-size: clamp(2.5rem, 8vw, 5rem);
+		margin: 0.2em 0;
+	}
+
+	a {
+		text-underline-offset: 0.25em;
+	}
+
+	.aviso,
+	.vacio {
+		border-left: 4px solid #ffc66d;
+		background: rgba(255, 198, 109, 0.12);
+		padding: 0.75rem 1rem;
+	}
+
+	.anio h2 {
+		margin: 2.5rem 0 0;
+		color: #ffc66d;
+	}
+
+	ul {
+		list-style: none;
+		margin: 1rem 0 0;
+		padding: 0;
+	}
+
+	.anio > ul > li {
+		display: grid;
+		grid-template-columns: 17rem 1fr auto;
+		align-items: start;
+		gap: 0.5rem 1.5rem;
+		padding: 1.25rem 0;
+		border-top: 1px solid #767676;
+	}
+
+	time::first-letter {
+		text-transform: uppercase;
+	}
+
+	time,
+	strong,
+	div > span {
+		display: block;
+	}
+
+	strong {
+		font-size: 1.2rem;
+	}
+
+	.material {
+		margin-top: 0.75rem;
+	}
+
+	.material li {
+		margin-top: 0.25rem;
+	}
+
+	.material small {
+		display: block;
+		color: #ccc;
+		font-size: 0.85rem;
+	}
+
+	.etiqueta {
+		justify-self: start;
+		padding: 0.25rem 0.6rem;
+		border: 1px solid currentColor;
+		font-size: 0.875rem;
+	}
+
+	@media (max-width: 640px) {
+		.anio > ul > li {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

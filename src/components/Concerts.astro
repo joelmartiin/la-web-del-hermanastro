@@ -6,4 +6,15 @@ import { conciertos } from '../data/conciertos';
 <section id="conciertos" aria-labelledby="conciertos-titulo">
 	<h2 id="conciertos-titulo">Conciertos</h2>
 	<AgendaConcierto conciertos={conciertos} />
+	<p class="archivo"><a href="/conciertos-anteriores">Ver conciertos anteriores</a></p>
 </section>
+
+<style>
+	.archivo {
+		margin-top: 1.5rem;
+	}
+
+	.archivo a {
+		text-underline-offset: 0.25em;
+	}
+</style>
