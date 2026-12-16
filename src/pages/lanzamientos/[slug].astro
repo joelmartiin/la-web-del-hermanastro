@@ -49,3 +49,50 @@ const { lanzamiento } = Astro.props;
   <Footer />
 </Layout>
 
+<style>
+  main {
+    max-width: 70rem;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 2rem;
+  }
+
+  .release-detail {
+    display: grid;
+    grid-template-columns: minmax(16rem, 28rem) 1fr;
+    gap: 4rem;
+  }
+
+  .release-detail img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .release-type {
+    color: #ffc66d;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.8rem;
+    font-weight: bold;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    margin: 0.25rem 0 1rem;
+  }
+
+  .meta {
+    color: #c8c4bc;
+  }
+
+  @media (max-width: 42rem) {
+    .release-detail {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
