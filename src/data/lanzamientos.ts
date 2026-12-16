@@ -21,3 +21,14 @@ export const lanzamientos: Lanzamiento[] = [
       'El primer disco de El Hermanastro reúne canciones de raíz pop, guitarras cercanas y una mirada personal sobre crecer y volver a empezar.',
     temas: ['Intro', 'Otra vez', 'La habitación', 'Domingo', 'Volver'],
   },
+  {
+    slug: 'otra-vez',
+    titulo: 'Otra vez',
+    tipo: 'Sencillo',
+    fecha: '2024',
+    duracion: '3:42',
+    portada: '/artista-portada.webp',
+    descripcion:
+      'Un sencillo luminoso sobre reconocer los ciclos y decidir cuándo merece la pena intentarlo una vez más.',
+    temas: ['Otra vez'],
+  },
