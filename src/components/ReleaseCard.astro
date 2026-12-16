@@ -16,3 +16,12 @@ const { lanzamiento } = Astro.props;
   />
 
   <div>
+    <p class="release-type">{lanzamiento.tipo}</p>
+    <h4>{lanzamiento.titulo}</h4>
+    <p>{lanzamiento.fecha} · {lanzamiento.duracion}</p>
+
+    <a href={`/lanzamientos/${lanzamiento.slug}`}>
+      Ver ficha →
+    </a>
+  </div>
+</article>
