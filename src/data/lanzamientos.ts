@@ -32,3 +32,15 @@ export const lanzamientos: Lanzamiento[] = [
       'Un sencillo luminoso sobre reconocer los ciclos y decidir cuándo merece la pena intentarlo una vez más.',
     temas: ['Otra vez'],
   },
+  {
+    slug: 'domingo',
+    titulo: 'Domingo',
+    tipo: 'Sencillo',
+    fecha: '2023',
+    duracion: '3:18',
+    portada: '/artista-portada.webp',
+    descripcion:
+      'Una canción íntima y sencilla, escrita para esos días tranquilos que también cuentan una historia.',
+    temas: ['Domingo'],
+  },
+];
