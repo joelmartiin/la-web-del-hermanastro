@@ -14,3 +14,16 @@ export function getStaticPaths() {
 const { lanzamiento } = Astro.props;
 ---
 
+<Layout>
+  <Header />
+
+  <main id="contenido">
+    <a class="back-link" href="/#musica">
+      ← Volver a música
+    </a>
+
+    <article class="release-detail">
+      <img
+        src={lanzamiento.portada}
+        alt={`Portada de ${lanzamiento.titulo}`}
+      />
