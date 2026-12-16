@@ -8,3 +8,16 @@ export type Lanzamiento = {
     descripcion: string;
     temas: string[];
 };
+
+export const lanzamientos: Lanzamiento[] = [
+  {
+    slug: 'el-hermanastro',
+    titulo: 'El Hermanastro',
+    tipo: 'Disco',
+    fecha: '2024',
+    duracion: '38 min',
+    portada: '/artista-portada.webp',
+    descripcion:
+      'El primer disco de El Hermanastro reúne canciones de raíz pop, guitarras cercanas y una mirada personal sobre crecer y volver a empezar.',
+    temas: ['Intro', 'Otra vez', 'La habitación', 'Domingo', 'Volver'],
+  },
