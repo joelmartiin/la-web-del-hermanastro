@@ -1,0 +1,18 @@
+---
+import type { Lanzamiento } from '../data/lanzamientos';
+
+interface Props {
+  lanzamiento: Lanzamiento;
+}
+
+const { lanzamiento } = Astro.props;
+---
+
+<article class="release-card">
+  <img
+    src={lanzamiento.portada}
+    alt={`Portada de ${lanzamiento.titulo}`}
+    loading="lazy"
+  />
+
+  <div>
