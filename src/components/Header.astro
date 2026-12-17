@@ -1,3 +1,4 @@
+
 <header>
 	<a class="skip-link" href="#contenido">Saltar al contenido</a>
 	<div class="header-inner">
@@ -14,15 +15,30 @@
 </header>
 
 <style>
-	@property --header-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
-
 	header {
-		background: conic-gradient(from var(--header-angle), #131715, #1D2621, #39FF14, #9D00FF, #080A09);
-		animation: header-angle 6s ease-in-out infinite;
-		border-bottom: 1px solid #555;
+		color: #ffc66d;
+		position: sticky;
+		top: 0;
+		width: 100%;
+		z-index: 1000;
+		background-color: rgba(72, 72, 72, 0.7);
+		backdrop-filter: blur(7px);
 	}
 
-	@keyframes header-angle { from { --header-angle: 0deg; } to { --header-angle: 360deg; } }
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 1.5rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	nav a {
+		display: inline-block;
+		padding: 0.25rem 0;
+		text-underline-offset: 0.25em;
+	}
 
 	.header-inner {
 		max-width: 70rem;
@@ -39,21 +55,6 @@
 		font-weight: bold;
 		text-decoration: none;
 		font-size: 1.2rem;
-	}
-
-	ul {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem 1.5rem;
-		list-style: none;
-		margin: 0;
-		padding: 0;
-	}
-
-	nav a {
-		display: inline-block;
-		padding: 0.25rem 0;
-		text-underline-offset: 0.25em;
 	}
 
 	.skip-link {
