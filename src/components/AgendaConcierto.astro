@@ -1,9 +1,9 @@
 ---
-import type { Concierto } from '../data/conciertos';
-import { conciertosProximos, formatearFecha } from '../lib/conciertos';
+import type { Concierto } from "../types/conciertos";
+import { conciertosProximos, formatearFecha } from "../lib/conciertos";
 
 interface Props {
-	conciertos: Concierto[];
+  conciertos: Concierto[];
 }
 
 const { conciertos } = Astro.props;
@@ -13,70 +13,73 @@ const proximos = conciertosProximos(conciertos);
 const hayFicticios = proximos.some((concierto) => concierto.ficticio);
 ---
 
-{
-	proximos.length === 0 ? (
-		<p>Ahora mismo no hay conciertos anunciados. ¡Vuelve pronto!</p>
-	) : (
-		<>
-			{hayFicticios && (
-				<p>Los conciertos marcados como «Fecha ficticia» son ejemplos y no se celebrarán.</p>
-			)}
-			<ul>
-				{proximos.map((concierto) => (
-					<li>
-						<time datetime={concierto.fecha}>{formatearFecha(concierto.fecha)}</time>
-						<div>
-							<strong>{concierto.lugar}</strong>
-							<span>{concierto.localidad}</span>
-						</div>
-						{concierto.ficticio && <span class="etiqueta">Fecha ficticia</span>}
-					</li>
-				))}
-			</ul>
-		</>
-	)
-}
+{proximos.length === 0 ? (
+  <p>Ahora mismo no hay conciertos anunciados. ¡Vuelve pronto!</p>
+) : (
+  <>
+    {hayFicticios && (
+      <p>
+        Los conciertos marcados como «Fecha ficticia» son ejemplos y no se
+        celebrarán.
+      </p>
+    )}
+    <ul>
+      {proximos.map((concierto) => (
+        <li>
+          <time datetime={concierto.fecha}>
+            {formatearFecha(concierto.fecha)}
+          </time>
+          <div>
+            <strong>{concierto.lugar}</strong>
+            <span>{concierto.localidad}</span>
+          </div>
+          {concierto.ficticio && <span class="etiqueta">Fecha ficticia</span>}
+        </li>
+      ))}
+    </ul>
+  </>
+)}
 
 <style>
-	ul {
-		list-style: none;
-		margin: 1.5rem 0 0;
-		padding: 0;
-	}
+  ul {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+  }
 
-	li {
-		display: grid;
-		grid-template-columns: 17rem 1fr auto;
-		align-items: center;
-		gap: 0.5rem 1.5rem;
-		padding: 1.25rem 0;
-		border-top: 1px solid #767676;
-	}
+  li {
+    display: grid;
+    grid-template-columns: 17rem 1fr auto;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid #767676;
+  }
 
-	time::first-letter {
-		text-transform: uppercase;
-	}
+  time::first-letter {
+    text-transform: uppercase;
+  }
 
-	time,
-	strong,
-	div span {
-		display: block;
-	}
+  time,
+  strong,
+  div span {
+    display: block;
+  }
 
-	strong {
-		font-size: 1.2rem;
-	}
+  strong {
+    font-size: 1.2rem;
+  }
 
-	.etiqueta {
-		justify-self: start;
-		padding: 0.25rem 0.6rem;
-		border: 1px solid currentColor;
-		font-size: 0.875rem;
-	}
+  .etiqueta {
+    justify-self: start;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid currentColor;
+    font-size: 0.875rem;
+  }
 
-	@media (max-width: 640px) {
-		li {
-			grid-template-columns: 1fr;
-		}
-	}
+  @media (max-width: 640px) {
+    li {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>

@@ -1,8 +1,8 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
-import { lanzamientos } from '../../data/lanzamientos';
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { lanzamientos } from "../../types/lanzamientos";
 
 export function getStaticPaths() {
   return lanzamientos.map((lanzamiento) => ({
@@ -23,10 +23,7 @@ const { lanzamiento } = Astro.props;
     </a>
 
     <article class="release-detail">
-      <img
-        src={lanzamiento.portada}
-        alt={`Portada de ${lanzamiento.titulo}`}
-      />
+      <img src={lanzamiento.portada} alt={`Portada de ${lanzamiento.titulo}`} />
 
       <div>
         <p class="release-type">{lanzamiento.tipo}</p>
@@ -40,7 +37,9 @@ const { lanzamiento } = Astro.props;
         <h2>Temas</h2>
 
         <ol>
-          {lanzamiento.temas.map((tema) => <li>{tema}</li>)}
+          {lanzamiento.temas.map((tema) => (
+            <li>{tema}</li>
+          ))}
         </ol>
       </div>
     </article>

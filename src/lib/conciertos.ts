@@ -1,4 +1,4 @@
-import type { Concierto } from '../data/conciertos';
+import type { Concierto } from '../types/conciertos';
 
 /** Fecha de hoy en Madrid con formato AAAA-MM-DD, comparable con `Concierto.fecha`. */
 export function hoyEnMadrid(): string {

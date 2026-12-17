@@ -1,178 +1,212 @@
+---
+import "../styles/global.css";
+---
+
 <!doctype html>
 <html lang="es">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Hermanastro • Artista</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Hermanastro • Artista</title>
+  </head>
+  <body>
+    <slot />
+  </body>
 </html>
-
 <style is:global>
-	* {
-		box-sizing: border-box;
-	}
+  * {
+    box-sizing: border-box;
+  }
 
-	html {
-		font-family: Arial, sans-serif;
-		background: rgb(0,0,0);
-		color: #f7f4ed;
-	}
+  html {
+    font-family: Arial, sans-serif;
+    background: rgb(0, 0, 0);
+    color: #f7f4ed;
+  }
 
-	body {
-		margin: 0;
-	}
+  body {
+    margin: 0;
+  }
 
-	a {
-		color: inherit;
-	}
+  a {
+    color: inherit;
+  }
 
-	a:focus-visible {
-		outline: 3px solid #ffc66d;
-		outline-offset: 4px;
-	}
+  a:focus-visible {
+    outline: 3px solid #ffc66d;
+    outline-offset: 4px;
+  }
 
-	main > section {
-		max-width: 70rem;
-		margin: 0 auto;
-		padding: 3rem 1.5rem;
-	}
+  main > section {
+    max-width: 70rem;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+  }
 
-	h1, h2, h3 {
-		line-height: 1.15;
-	}
+  h1,
+  h2,
+  h3 {
+    line-height: 1.15;
+  }
 
-	p {
-		line-height: 1.6;
-	}
+  p {
+    line-height: 1.6;
+  }
 </style>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <!-- ESTO SOLO ES PARA EL BACKGROUN DEL BODY : -->
-
 <style is:global>
-   /* 1. Register typed CSS Houdini properties so gradients can animate natively */
-   @property --ang-1 {
-      syntax: '<angle>';
-      inherits: false;
-      initial-value: 0deg;
-   }
+  /* 1. Register typed CSS Houdini properties so gradients can animate natively */
+  @property --ang-1 {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+  }
 
-   @property --ang-2 {
-      syntax: '<angle>';
-      inherits: false;
-      initial-value: 180deg;
-   }
+  @property --ang-2 {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 180deg;
+  }
 
-   @property --ox {
-      syntax: '<percentage>';
-      inherits: false;
-      initial-value: 20%;
-   }
+  @property --ox {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 20%;
+  }
 
-   @property --oy {
-      syntax: '<percentage>';
-      inherits: false;
-      initial-value: 25%;
-   }
+  @property --oy {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 25%;
+  }
 
-   body {
-      position: relative;
-      isolation: isolate;
-      min-height: 100vh;
-      margin: 0;
-      background-color: #07070c;
-      color: #f4f4f8;
-      overflow-x: hidden;
-   }
+  body {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #07070c;
+    color: #f4f4f8;
+    overflow-x: hidden;
+  }
 
-   /* Layer 1: Counter-rotating liquid stage lights + orbiting plasma spotlights */
-   body::before {
-      content: '';
-      position: fixed;
-      inset: -48px;
-      z-index: -2;
-      pointer-events: none;
-      background:
-         radial-gradient(circle 42vmax at var(--ox) var(--oy), rgba(255, 45, 120, 0.55), transparent 65%),
-         radial-gradient(circle 48vmax at calc(100% - var(--ox)) calc(100% - var(--oy)), rgba(34, 211, 238, 0.45), transparent 65%),
-         conic-gradient(from var(--ang-1) at 50% 50%, #07070c 0deg, #5b21b6 75deg, transparent 150deg, #0d9488 230deg, #07070c 360deg),
-         conic-gradient(from var(--ang-2) at var(--ox) 45%, transparent 0deg, rgba(245, 158, 11, 0.35) 60deg, transparent 130deg, rgba(168, 85, 247, 0.4) 240deg, transparent 360deg);
-      background-blend-mode: screen, screen, screen, normal;
-      filter: blur(28px) saturate(135%);
-      transform: translateZ(0);
-      animation:
-         spin-a 19s linear infinite,
-         spin-b 29s linear infinite reverse,
-         drift-x 13s ease-in-out infinite alternate,
-         drift-y 17s ease-in-out infinite alternate;
-   }
+  /* Layer 1: Counter-rotating liquid stage lights + orbiting plasma spotlights */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -48px;
+    z-index: -2;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        circle 42vmax at var(--ox) var(--oy),
+        rgba(255, 45, 120, 0.55),
+        transparent 65%
+      ),
+      radial-gradient(
+        circle 48vmax at calc(100% - var(--ox)) calc(100% - var(--oy)),
+        rgba(34, 211, 238, 0.45),
+        transparent 65%
+      ),
+      conic-gradient(
+        from var(--ang-1) at 50% 50%,
+        #07070c 0deg,
+        #5b21b6 75deg,
+        transparent 150deg,
+        #0d9488 230deg,
+        #07070c 360deg
+      ),
+      conic-gradient(
+        from var(--ang-2) at var(--ox) 45%,
+        transparent 0deg,
+        rgba(245, 158, 11, 0.35) 60deg,
+        transparent 130deg,
+        rgba(168, 85, 247, 0.4) 240deg,
+        transparent 360deg
+      );
+    background-blend-mode: screen, screen, screen, normal;
+    filter: blur(28px) saturate(135%);
+    transform: translateZ(0);
+    animation:
+      spin-a 19s linear infinite,
+      spin-b 29s linear infinite reverse,
+      drift-x 13s ease-in-out infinite alternate,
+      drift-y 17s ease-in-out infinite alternate;
+  }
 
-   /* Layer 2: Moving moiré acoustic ripples + procedural SVG film grain */
-   body::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      opacity: 0.24;
-      mix-blend-mode: overlay;
-      background-image:
-         repeating-radial-gradient(circle at var(--ox) var(--oy), rgba(255, 255, 255, 0.18) 0px, rgba(255, 255, 255, 0.18) 1px, transparent 1px, transparent 26px),
-         repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.15) 0px, rgba(255, 255, 255, 0.15) 1px, transparent 1px, transparent 29px),
-         url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.85%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27 opacity=%270.5%27/%3E%3C/svg%3E');
-      animation:
-         drift-x 13s ease-in-out infinite alternate,
-         drift-y 17s ease-in-out infinite alternate;
-   }
+  /* Layer 2: Moving moiré acoustic ripples + procedural SVG film grain */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.24;
+    mix-blend-mode: overlay;
+    background-image:
+      repeating-radial-gradient(
+        circle at var(--ox) var(--oy),
+        rgba(255, 255, 255, 0.18) 0px,
+        rgba(255, 255, 255, 0.18) 1px,
+        transparent 1px,
+        transparent 26px
+      ),
+      repeating-radial-gradient(
+        circle at 50% 50%,
+        rgba(255, 255, 255, 0.15) 0px,
+        rgba(255, 255, 255, 0.15) 1px,
+        transparent 1px,
+        transparent 29px
+      ),
+      url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.85%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27 opacity=%270.5%27/%3E%3C/svg%3E");
+    animation:
+      drift-x 13s ease-in-out infinite alternate,
+      drift-y 17s ease-in-out infinite alternate;
+  }
 
-   @keyframes spin-a {
-      from { --ang-1: 0deg; }
-      to   { --ang-1: 360deg; }
-   }
+  @keyframes spin-a {
+    from {
+      --ang-1: 0deg;
+    }
+    to {
+      --ang-1: 360deg;
+    }
+  }
 
-   @keyframes spin-b {
-      from { --ang-2: 180deg; }
-      to   { --ang-2: 540deg; }
-   }
+  @keyframes spin-b {
+    from {
+      --ang-2: 180deg;
+    }
+    to {
+      --ang-2: 540deg;
+    }
+  }
 
-   @keyframes drift-x {
-      from { --ox: 18%; }
-      to   { --ox: 82%; }
-   }
+  @keyframes drift-x {
+    from {
+      --ox: 18%;
+    }
+    to {
+      --ox: 82%;
+    }
+  }
 
-   @keyframes drift-y {
-      from { --oy: 20%; }
-      to   { --oy: 80%; }
-   }
+  @keyframes drift-y {
+    from {
+      --oy: 20%;
+    }
+    to {
+      --oy: 80%;
+    }
+  }
 
-   @media (prefers-reduced-motion: reduce) {
-      body::before,
-      body::after {
-         animation: none;
-      }
-   }
+  @media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after {
+      animation: none;
+    }
+  }
 </style>

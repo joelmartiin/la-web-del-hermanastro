@@ -1,20 +1,42 @@
 ---
-import AgendaConcierto from './AgendaConcierto.astro';
-import { conciertos } from '../data/conciertos';
+import type { Concierto } from "../types/conciertos";
+import AgendaConcierto from "./AgendaConcierto.astro";
+// import { conciertos } from "../types/conciertos";
 ---
 
 <section id="conciertos" aria-labelledby="conciertos-titulo">
-	<h2 id="conciertos-titulo">Conciertos</h2>
-	<AgendaConcierto conciertos={conciertos} />
-	<p class="archivo"><a href="/conciertos-anteriores">Ver conciertos anteriores</a></p>
+  <h2 id="conciertos-titulo">Conciertos</h2>
+  <!-- <AgendaConcierto conciertos={conciertos} /> -->
+
+  <div></div>
+
+  <p class="archivo">
+    <a href="/conciertos-anteriores">Ver conciertos anteriores</a>
+  </p>
 </section>
 
-<style>
-	.archivo {
-		margin-top: 1.5rem;
-	}
+<script>
+  const response = await fetch(
+    "https://raw.githubusercontent.com/yurigo/conciertos/master/conciertos.json",
+  );
+  const conciertos = await response.json();
 
-	.archivo a {
-		text-underline-offset: 0.25em;
-	}
+  const agenda = document.querySelector("#conciertos > div");
+
+  conciertos.forEach((concierto) => {
+    const con = document.createElement("div");
+    con.classList.add("concierto");
+    con.textContent = concierto.nombre;
+    agenda?.appendChild(concierto);
+  });
+</script>
+
+<style>
+  .archivo {
+    margin-top: 1.5rem;
+  }
+
+  .archivo a {
+    text-underline-offset: 0.25em;
+  }
 </style>

@@ -1,5 +1,5 @@
 ---
-import type { Lanzamiento } from '../data/lanzamientos';
+import type { Lanzamiento } from "../types/lanzamientos";
 
 interface Props {
   lanzamiento: Lanzamiento;
@@ -18,11 +18,11 @@ const { lanzamiento } = Astro.props;
   <div>
     <p class="release-type">{lanzamiento.tipo}</p>
     <h4>{lanzamiento.titulo}</h4>
-    <p>{lanzamiento.fecha} · {lanzamiento.duracion}</p>
+    <p>
+      {lanzamiento.fecha} · {lanzamiento.duracion}
+    </p>
 
-    <a href={`/lanzamientos/${lanzamiento.slug}`}>
-      Ver ficha →
-    </a>
+    <a href={`/lanzamientos/${lanzamiento.slug}`}>Ver ficha →</a>
   </div>
 </article>
 

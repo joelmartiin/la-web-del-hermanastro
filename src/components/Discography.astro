@@ -1,9 +1,15 @@
 ---
-import ReleaseCard from './ReleaseCard.astro';
-import { lanzamientos } from '../data/lanzamientos';
+import type { Lanzamiento } from "../types/lanzamientos";
+import ReleaseCard from "./ReleaseCard.astro";
+// import { lanzamientos } from "../types/lanzamientos";
+
+const response = await fetch(
+  "https://raw.githubusercontent.com/yurigo/conciertos/master/lanzamientos.json",
+);
+const lanzamientos = (await response.json()) as Lanzamiento[];
 
 const discos = lanzamientos.filter(
-  (lanzamiento) => lanzamiento.tipo === 'Disco'
+  (lanzamiento) => lanzamiento.tipo === "Disco",
 );
 ---
 
