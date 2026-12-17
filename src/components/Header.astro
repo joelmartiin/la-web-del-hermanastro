@@ -17,9 +17,12 @@
 	@property --header-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
 
 	header {
+		background: linear-gradient(180deg, rgba(51,0,51,1),transparent);
+		/*
 		background: conic-gradient(from var(--header-angle), #131715, #1D2621, #39FF14, #9D00FF, #080A09);
 		animation: header-angle 6s ease-in-out infinite;
 		border-bottom: 1px solid #555;
+		*/
 	}
 
 	@keyframes header-angle { from { --header-angle: 0deg; } to { --header-angle: 360deg; } }
