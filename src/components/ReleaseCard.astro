@@ -1,0 +1,62 @@
+---
+import type { Lanzamiento } from '../data/lanzamientos';
+
+interface Props {
+  lanzamiento: Lanzamiento;
+}
+
+const { lanzamiento } = Astro.props;
+---
+
+<article class="release-card">
+  <img
+    src={lanzamiento.portada}
+    alt={`Portada de ${lanzamiento.titulo}`}
+    loading="lazy"
+  />
+
+  <div>
+    <p class="release-type">{lanzamiento.tipo}</p>
+    <h4>{lanzamiento.titulo}</h4>
+    <p>{lanzamiento.fecha} · {lanzamiento.duracion}</p>
+
+    <a href={`/lanzamientos/${lanzamiento.slug}`}>
+      Ver ficha →
+    </a>
+  </div>
+</article>
+
+<style>
+  .release-card {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    gap: 1.25rem;
+    padding: 1rem;
+    border: 1px solid #444;
+    background: #111;
+  }
+
+  .release-card img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .release-type {
+    color: #ffc66d;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+  }
+
+  h4 {
+    margin: 0.35rem 0;
+    font-size: 1.35rem;
+  }
+
+  @media (max-width: 35rem) {
+    .release-card {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
