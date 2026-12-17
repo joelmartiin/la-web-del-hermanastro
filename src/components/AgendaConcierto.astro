@@ -1,5 +1,6 @@
 ---
 import type { Concierto } from '../data/conciertos';
+import { conciertosProximos, formatearFecha } from '../lib/conciertos';
 
 interface Props {
 	conciertos: Concierto[];
@@ -7,23 +8,9 @@ interface Props {
 
 const { conciertos } = Astro.props;
 
-const hoy = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
-
-const proximos = conciertos
-	.filter((concierto) => concierto.fecha >= hoy)
-	.sort((a, b) => a.fecha.localeCompare(b.fecha));
+const proximos = conciertosProximos(conciertos);
 
 const hayFicticios = proximos.some((concierto) => concierto.ficticio);
-
-function formatearFecha(fecha: string) {
-	return new Date(fecha).toLocaleDateString('es-ES', {
-		weekday: 'long',
-		day: 'numeric',
-		month: 'long',
-		year: 'numeric',
-		timeZone: 'UTC',
-	});
-}
 ---
 
 {
