@@ -14,14 +14,17 @@
 </header>
 
 <style>
+	@property --header-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+
 	header {
+		background: conic-gradient(from var(--header-angle), #131715, #1D2621, #39FF14, #9D00FF, #080A09);
+		animation: header-angle 6s ease-in-out infinite;
 		border-bottom: 1px solid #555;
 	}
 
-	@property --header-angle{ syntax:'<angle>'; initial-value:  0deg; inherits: false; }
+	@keyframes header-angle { from { --header-angle: 0deg; } to { --header-angle: 360deg; } }
+
 	.header-inner {
-		background: conic-gradient(from var(--header-angle),  #131715, #1D2621, #39FF14, #9D00FF, #080A09);
-		animation: header-angle  6s ease-in-out infinite;
 		max-width: 70rem;
 		margin: 0 auto;
 		padding: 1.25rem 1.5rem;
@@ -29,9 +32,8 @@
 		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
-		gap: 1rem 2rem; 
+		gap: 1rem 2rem;
 	}
-	@keyframes header-angle {  from { --header-angle: 0deg; } to { --header-angle: 360deg; } }
 
 	.brand {
 		font-weight: bold;
